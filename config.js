@@ -8,7 +8,7 @@ const CONFIG = {
     { src: "photos/first-sis",      title: 'The first time\nwe use "sis"' },
     { src: "photos/first-photo",    title: "Our first photo" },
     { src: "photos/first-hangout",  title: "Our first hangout" },
-    { src: "photos/first-birthday", title: "First birthday" }
+    { src: "photos/first-matching", title: "First matching" }
   ],
 
   // Memories: photos/2024-1 ... photos/2024-10, photos/2025-1 ... and so on
