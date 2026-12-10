@@ -3,14 +3,13 @@
 // Photos: put them in the "photos" folder. Write names WITHOUT .jpg/.png (any of jpg, jpeg, png, webp works).
 
 const CONFIG = {
-  firsts: {
-    main: { src: "photos/first-sis", title: 'The first time we use "sis"' },
-    small: [
-      { src: "photos/first-photo",    title: "Our first photo" },
-      { src: "photos/first-hangout",  title: "Our first hangout" },
-      { src: "photos/first-birthday", title: "First birthday" }
-    ]
-  },
+  // Photo strip on the "Our Firsts" page (4 frames, top to bottom)
+  firsts: [
+    { src: "photos/first-sis",      title: 'The first time we use "sis"' },
+    { src: "photos/first-photo",    title: "Our first photo" },
+    { src: "photos/first-hangout",  title: "Our first hangout" },
+    { src: "photos/first-birthday", title: "First birthday" }
+  ],
 
   // Memories: photos/2024-1 ... photos/2024-10, photos/2025-1 ... and so on
   years: [2024, 2025, 2026],

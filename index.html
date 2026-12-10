@@ -42,6 +42,11 @@ img{pointer-events:none;user-select:none;-webkit-user-drag:none}
 .ph{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block;background:#ffe3e8}
 .cap{text-align:center;font-weight:700;font-size:1.25rem;margin:4px 0 12px;line-height:1.1}
 .row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.strip{position:relative;width:min(90vw,440px);margin:0 auto;animation:popin .9s cubic-bezier(.3,1.5,.5,1)}
+.strip .frame{display:block;width:100%;position:relative;z-index:2}
+.slot{position:absolute;left:31.6%;width:40.4%;height:14.9%;z-index:1;overflow:hidden;background:#fdf6f6}
+.slot .ph{height:100%;aspect-ratio:auto;border-radius:0}
+.slot .cap{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);margin:0;white-space:nowrap;background:rgba(255,255,255,.9);color:#7a1020;border-radius:12px;padding:1px 10px;font-size:clamp(.85rem,3.4vw,1.15rem)}
 .row .ph{border-radius:10px}.row .cap{font-size:1rem}
 .year{max-width:980px;margin:0 auto 34px;background:rgba(255,255,255,.82);border-radius:28px;padding:20px 16px 26px;border:3px dashed #ff8fa3}
 .year h2{font-family:'Chewy',cursive;font-size:2.4rem;color:#e0283c;text-align:center;margin-bottom:12px}
@@ -85,7 +90,8 @@ img{pointer-events:none;user-select:none;-webkit-user-drag:none}
 </div></section>
 
 <section id="p2" class="page">
-  <div class="phone"><h2 class="ttl">Our Firsts💖</h2><div id="main"></div><div class="row" id="row"></div></div>
+  <h1 class="bub sm">Our Firsts💖</h1>
+  <div class="strip" id="strip"><img class="frame" src="firsts-frame.png" alt=""></div>
   <button class="berry" onclick="go('#p3')">Next</button>
 </section>
 
@@ -125,8 +131,8 @@ $('#p3').style.background=svgUrl("<svg xmlns='http://www.w3.org/2000/svg' width=
 // photo loader: tries jpg, jpeg, png, webp, then shows a strawberry placeholder
 function photo(base,cls){const i=new Image(),ex=['jpg','jpeg','png','webp','JPG','JPEG','PNG'];let k=0;i.className=cls;i.alt='';i.draggable=false;i.onerror=()=>{if(k<ex.length)i.src=base+'.'+ex[k++];else{i.onerror=null;i.src=PH}};i.onerror();return i}
 function card(p,cls){const d=document.createElement('div');d.className=cls||'';d.appendChild(photo(p.src,'ph'));if(p.title){const c=document.createElement('p');c.className='cap';c.textContent=p.title;d.appendChild(c)}return d}
-$('#main').appendChild(card(CONFIG.firsts.main));
-CONFIG.firsts.small.forEach(p=>$('#row').appendChild(card(p)));
+const tops=[22.14,37.95,53.96,69.77];
+CONFIG.firsts.slice(0,4).forEach((p,i)=>{const c=card(p,'slot');c.style.top=tops[i]+'%';$('#strip').prepend(c)});
 CONFIG.years.forEach(y=>{const s=document.createElement('div');s.className='year';s.innerHTML=`<h2>${y}</h2><div class="grid"></div>`;
   for(let n=1;n<=CONFIG.photosPerYear;n++){const c=card({src:`photos/${y}-${n}`},'pol');c.style.setProperty('--r',(n%2?-1:1)*(1+Math.random()*3)+'deg');s.querySelector('.grid').appendChild(c)}
   $('#years').appendChild(s)});
