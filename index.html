@@ -42,11 +42,18 @@ img{pointer-events:none;user-select:none;-webkit-user-drag:none}
 .ph{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block;background:#ffe3e8}
 .cap{text-align:center;font-weight:700;font-size:1.25rem;margin:4px 0 12px;line-height:1.1}
 .row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.strip{position:relative;width:min(90vw,440px);margin:0 auto;animation:popin .9s cubic-bezier(.3,1.5,.5,1)}
-.strip .frame{display:block;width:100%;position:relative;z-index:2}
-.slot{position:absolute;left:31.6%;width:40.4%;height:14.9%;z-index:1;overflow:hidden;background:#fdf6f6}
-.slot .ph{height:100%;aspect-ratio:auto;border-radius:0}
-.slot .cap{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);margin:0;white-space:nowrap;background:rgba(255,255,255,.9);color:#7a1020;border-radius:12px;padding:1px 10px;font-size:clamp(.85rem,3.4vw,1.15rem)}
+.carousel{max-width:460px;margin:0 auto;animation:popin .9s cubic-bezier(.3,1.5,.5,1)}
+.track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 11% 34px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.pc{flex:0 0 78%;scroll-snap-align:center;background:#fff;padding:12px 12px 14px;border-radius:6px;box-shadow:0 10px 22px rgba(150,0,40,.25);transform:rotate(var(--r));position:relative}
+.pc::before{content:'';position:absolute;top:-13px;left:50%;width:96px;height:26px;transform:translateX(-50%) rotate(-4deg);background:repeating-linear-gradient(45deg,rgba(255,143,163,.8) 0 8px,rgba(255,226,231,.85) 8px 16px);z-index:2}
+.pc::after{content:attr(data-s);position:absolute;bottom:-12px;right:-10px;font-size:2.2rem;transform:rotate(12deg)}
+.pc .ph{aspect-ratio:4/5;border-radius:3px}
+.pc .cap{margin:10px 0 0;white-space:pre-line;font-size:1.4rem;line-height:1.1;min-height:2.2em;display:grid;place-items:center}
+.cnav{display:flex;justify-content:center;align-items:center;gap:14px}
+.cnav button{width:46px;height:46px;border-radius:50%;border:none;background:#fff;color:#e0283c;font-size:1.7rem;font-family:'Chewy',cursive;box-shadow:0 4px 0 #f29aaa;cursor:pointer}
+.dots span{display:inline-block;width:10px;height:10px;margin:0 4px;border-radius:6px;background:#fff;cursor:pointer;transition:width .3s,background .3s}
+.dots span.on{width:26px;background:#e0283c}
 .row .ph{border-radius:10px}.row .cap{font-size:1rem}
 .year{max-width:980px;margin:0 auto 34px;background:rgba(255,255,255,.82);border-radius:28px;padding:20px 16px 26px;border:3px dashed #ff8fa3}
 .year h2{font-family:'Chewy',cursive;font-size:2.4rem;color:#e0283c;text-align:center;margin-bottom:12px}
@@ -91,7 +98,8 @@ img{pointer-events:none;user-select:none;-webkit-user-drag:none}
 
 <section id="p2" class="page">
   <h1 class="bub sm">Our Firsts💖</h1>
-  <div class="strip" id="strip"><img class="frame" src="firsts-frame.png" alt=""></div>
+  <div class="carousel"><div class="track" id="track"></div>
+    <div class="cnav"><button id="prev" aria-label="Previous photo">‹</button><div class="dots" id="dots"></div><button id="nxt" aria-label="Next photo">›</button></div></div>
   <button class="berry" onclick="go('#p3')">Next</button>
 </section>
 
@@ -128,11 +136,21 @@ $('#p2').style.background=heart(90,'#ffd6dd');
 $('#p4').style.background=heart(28,'#fff0f3');
 $('#p3').style.background=svgUrl("<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><text x='20' y='45' font-size='34'>🍓</text><text x='70' y='100' font-size='22'>🍓</text></svg>")+',#ffe1e7';
 
+// custom backgrounds: if a file exists in the backgrounds folder, it replaces the default pattern
+function bgImg(id,base){const ex=['jpg','jpeg','png','webp','JPG','JPEG','PNG'];let k=0;const i=new Image();
+  i.onload=()=>{$(id).style.background=`url("${i.src}") center/cover fixed, #fff`};
+  i.onerror=()=>{if(k<ex.length)i.src=base+'.'+ex[k++]};i.onerror()}
+const BG=CONFIG.backgrounds||{};
+[['#p1','cake'],['#p2','firsts'],['#p3','memories'],['#p4','letter'],['#p5','song']].forEach(([id,k])=>BG[k]&&bgImg(id,BG[k]));
 // photo loader: tries jpg, jpeg, png, webp, then shows a strawberry placeholder
 function photo(base,cls){const i=new Image(),ex=['jpg','jpeg','png','webp','JPG','JPEG','PNG'];let k=0;i.className=cls;i.alt='';i.draggable=false;i.onerror=()=>{if(k<ex.length)i.src=base+'.'+ex[k++];else{i.onerror=null;i.src=PH}};i.onerror();return i}
 function card(p,cls){const d=document.createElement('div');d.className=cls||'';d.appendChild(photo(p.src,'ph'));if(p.title){const c=document.createElement('p');c.className='cap';c.textContent=p.title;d.appendChild(c)}return d}
-const tops=[22.14,37.95,53.96,69.77];
-CONFIG.firsts.slice(0,4).forEach((p,i)=>{const c=card(p,'slot');c.style.top=tops[i]+'%';$('#strip').prepend(c)});
+const tr=$('#track');
+CONFIG.firsts.forEach((p,i)=>{const c=card(p,'pc');c.style.setProperty('--r',[-3,2,-2,3][i%4]+'deg');c.dataset.s=['🍓','🎀','💖','⭐'][i%4];tr.appendChild(c);
+  const d=document.createElement('span');d.onclick=()=>tr.scrollTo({left:i*step(),behavior:'smooth'});$('#dots').appendChild(d)});
+const step=()=>tr.querySelector('.pc').offsetWidth+22;
+const dot=()=>{const i=Math.round(tr.scrollLeft/step());[...$('#dots').children].forEach((d,k)=>d.classList.toggle('on',k===i))};
+tr.addEventListener('scroll',dot);$('#prev').onclick=()=>tr.scrollBy({left:-step(),behavior:'smooth'});$('#nxt').onclick=()=>tr.scrollBy({left:step(),behavior:'smooth'});
 CONFIG.years.forEach(y=>{const s=document.createElement('div');s.className='year';s.innerHTML=`<h2>${y}</h2><div class="grid"></div>`;
   for(let n=1;n<=CONFIG.photosPerYear;n++){const c=card({src:`photos/${y}-${n}`},'pol');c.style.setProperty('--r',(n%2?-1:1)*(1+Math.random()*3)+'deg');s.querySelector('.grid').appendChild(c)}
   $('#years').appendChild(s)});
@@ -151,7 +169,7 @@ for(let i=0;i<16;i++){const s=document.createElement('span');s.className='sparkl
 
 $('#start button').onclick=()=>{$('#start').remove();go('#p1');pop();$('.cakewrap').classList.add('up');
   setTimeout(()=>{$('#p1 .bub').classList.add('show');pop();confetti(120)},950)};
-$('#cake').onclick=()=>{pop();confetti(60);setTimeout(()=>go('#p2'),600)};
+$('#cake').onclick=()=>{pop();confetti(60);setTimeout(()=>{go('#p2');dot()},600)};
 
 $('#env').onclick=function(){if(this.classList.contains('open'))return;this.classList.add('open');pop();$('#envhint').remove();
   setTimeout(()=>{this.style.display='none';$('#paper').classList.add('show');scrollTo(0,0);

@@ -3,12 +3,12 @@
 // Photos: put them in the "photos" folder. Write names WITHOUT .jpg/.png (any of jpg, jpeg, png, webp works).
 
 const CONFIG = {
-  // Photo strip on the "Our Firsts" page (4 frames, top to bottom)
+  // "Our Firsts" photo carousel (left to right). Use \n to break a title into 2 lines.
   firsts: [
     { src: "photos/first-sis",      title: 'The first time\nwe use "sis"' },
     { src: "photos/first-photo",    title: "Our first photo" },
     { src: "photos/first-hangout",  title: "Our first hangout" },
-    { src: "photos/first-matching", title: "First matching" }
+    { src: "photos/first-birthday", title: "First birthday" }
   ],
 
   // Memories: photos/2024-1 ... photos/2024-10, photos/2025-1 ... and so on
@@ -22,6 +22,16 @@ Write your letter here...
 
 Love,
 Me`,
+
+  // Backgrounds: put an image in the "backgrounds" folder with these names.
+  // No file = the built-in pattern is used.
+  backgrounds: {
+    cake:     "backgrounds/bg-cake",      // page 1 (cake)
+    firsts:   "backgrounds/bg-firsts",    // page 2 (Our Firsts)
+    memories: "backgrounds/bg-memories",  // page 3 (Our Memories)
+    letter:   "backgrounds/bg-letter",    // page 4 (envelope & letter)
+    song:     "backgrounds/bg-song"       // page 5 (song)
+  },
 
   song: "song.mp3", // put your own "Blue" by yung kai mp3 next to index.html
 
