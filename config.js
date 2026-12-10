@@ -5,10 +5,10 @@
 const CONFIG = {
   // Photo strip on the "Our Firsts" page (4 frames, top to bottom)
   firsts: [
-    { src: "photos/first-sis",      title: 'The first time we use "sis"' },
+    { src: "photos/first-sis",      title: 'The first time\nwe use "sis"' },
     { src: "photos/first-photo",    title: "Our first photo" },
     { src: "photos/first-hangout",  title: "Our first hangout" },
-    { src: "photos/first-birthday", title: "First birthday" }
+    { src: "photos/first-matching", title: "First matching" }
   ],
 
   // Memories: photos/2024-1 ... photos/2024-10, photos/2025-1 ... and so on
